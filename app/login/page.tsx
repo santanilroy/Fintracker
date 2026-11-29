@@ -1,14 +1,14 @@
 "use client";
-import React from "react";
+
 import Link from "next/link";
-import { motion } from "motion/react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { WalletCards } from "lucide-react";
 import LoginBtn from "@/components/ui/LoginBtn";
 import GoogleBtn from "@/components/ui/GoogleBtn";
 
-const SignUppage = () => {
+const LoginPage = () => {
   const { status } = useSession();
   const router = useRouter();
 
@@ -20,81 +20,60 @@ const SignUppage = () => {
 
   if (status === "loading" || status === "authenticated") {
     return (
-      <div className="bg-neutral-900 min-h-screen flex justify-center items-center">
-        <p className="text-neutral-500 font-roboto text-sm">Loading...</p>
-      </div>
+      <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 dark:bg-neutral-950">
+        <p
+          role="status"
+          className="text-sm text-neutral-500 dark:text-neutral-400"
+        >
+          {status === "authenticated"
+            ? "Opening your dashboard..."
+            : "Checking your session..."}
+        </p>
+      </main>
     );
   }
+
   return (
-    <>
-      <div className="bg-neutral-900 min-h-screen flex justify-center items-center">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="bg-neutral-800 w-100 h-138 rounded-xl py-2 px-2 flex flex-col outline-offset-2 outline-2 outline-neutral-700"
+    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 py-10 dark:bg-neutral-950">
+      <div className="w-full max-w-md">
+        <Link
+          href="/"
+          className="mx-auto mb-8 flex w-fit items-center gap-1 font-roboto text-xl font-semibold tracking-tight text-neutral-900 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500 dark:text-neutral-100"
         >
-          <div className="text-[19px] text-neutral-50  font-roboto tracking-normal bg-neutral-900 w-35 flex justify-center items-center py-2 rounded-md mx-auto">
-            Fintracker
-            <span className="text-red-600 text-xl font-bold">.</span>
+          Fintracker<span className="text-red-500">.</span>
+        </Link>
+
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900 sm:p-9">
+          <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-red-50 text-red-600 dark:bg-red-950/40 dark:text-red-400">
+            <WalletCards size={23} aria-hidden="true" />
           </div>
-          <h3 className="text-white text-[17px] text-center font-roboto tracking-wider mt-5">
-            Create your account
-          </h3>
-          <p className="text-neutral-500 text-[13px] text-center font-roboto tracking-wide">
-            Welcome! Please fill in the details to get started
+
+          <h1 className="mt-6 text-center font-roboto text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+            Welcome to Fintracker
+          </h1>
+          <p className="mx-auto mt-2 max-w-xs text-center text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+            Sign in to see your finances clearly and pick up where you left off.
           </p>
 
-          <form className="flex flex-col gap-4 mt-5 w-80 mx-auto">
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="email"
-                className="text-neutral-500 text-[13px] font-roboto tracking-wide"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                className="w-full p-2 rounded-md border border-neutral-700 bg-neutral-900 text-neutral-50 focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="Enter your email"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label
-                htmlFor="password"
-                className="text-neutral-500 text-[13px] font-roboto tracking-wide"
-              >
-                Password
-              </label>
-              <input
-                type="password"
-                id="password"
-                className="w-full p-2 rounded-md border border-neutral-700 bg-neutral-900 text-neutral-50 focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="Enter your password"
-              />
-            </div>
-            <motion.button
-              whileHover={{ scale: 0.95 }}
-              whileTap={{ scale: 1 }}
-              type="submit"
-              className="w-full p-2 rounded-md bg-red-600 text-neutral-50 font-roboto tracking-wider cursor-pointer"
-            >
-              Continue
-            </motion.button>
-            <p className="text-neutral-500 text-[13px] text-center font-roboto tracking-wide">
-              Already have an account?{" "}
-              <Link href="/login" className="text-red-600 font-bold">
-                Login
-              </Link>
-            </p>
+          <div className="mt-8 space-y-3">
             <GoogleBtn />
             <LoginBtn />
-          </form>
-        </motion.div>
+          </div>
+
+          <p className="mt-6 border-t border-neutral-100 pt-5 text-center text-xs leading-5 text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+            Secure sign-in with your Google or GitHub account.
+          </p>
+        </section>
+
+        <Link
+          href="/"
+          className="mx-auto mt-6 flex w-fit min-h-11 items-center rounded-md px-3 text-sm text-neutral-500 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:text-neutral-400 dark:hover:text-neutral-100"
+        >
+          Back to home
+        </Link>
       </div>
-    </>
+    </main>
   );
 };
 
-export default SignUppage;
+export default LoginPage;

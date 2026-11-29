@@ -1,35 +1,38 @@
 "use client";
-import { motion } from "motion/react";
 import { useSession, signIn, signOut } from "next-auth/react";
+import { SiGithub } from "@icons-pack/react-simple-icons";
 
 export default function AuthButton() {
   const { data: session, status } = useSession();
 
-  if (status === "loading") return <p>Loading...</p>;
+  if (status === "loading") {
+    return (
+      <p role="status" className="py-3 text-center text-sm text-neutral-500">
+        Checking your session...
+      </p>
+    );
+  }
 
   if (session) {
     return (
-      <motion.button
-        whileHover={{ scale: 0.95 }}
-        whileTap={{ scale: 1 }}
+      <button
         type="button"
         onClick={() => signOut()}
-        className="w-full p-2 rounded-md bg-neutral-700 text-neutral-50 font-roboto tracking-wider cursor-pointer"
+        className="flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-neutral-900 px-4 font-roboto text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:bg-neutral-800 dark:hover:bg-neutral-700"
       >
         Sign out
-      </motion.button>
+      </button>
     );
   }
 
   return (
-    <motion.button
-      whileHover={{ scale: 0.95 }}
-      whileTap={{ scale: 1 }}
+    <button
       type="button"
       onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
-      className="rounded-md bg-neutral-800 px-4 py-2 text-sm text-white hover:bg-neutral-700"
+      className="flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-neutral-900 px-4 font-roboto text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 dark:bg-neutral-800 dark:hover:bg-neutral-700"
     >
-      Sign in with GitHub
-    </motion.button>
+      <SiGithub size={19} aria-hidden="true" />
+      Continue with GitHub
+    </button>
   );
 }
