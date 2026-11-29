@@ -10,6 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { CategoryBreakdown, SpendingTrend } from "@/components/DashboardChart";
+import DashboardInsights from "@/components/DashboardInsights";
+import { createDashboardInsights } from "@/lib/dashboard-insights";
 import Image from "next/image";
 import Link from "next/link";
 import LightDark from "@/components/ui/LightDark";
@@ -98,6 +100,7 @@ export default async function DashboardPage() {
     date,
     ...values,
   }));
+  const insights = createDashboardInsights(transactions);
 
   const summaryCards: SummaryCard[] = [
     {
@@ -199,6 +202,8 @@ export default async function DashboardPage() {
             ),
           )}
         </section>
+
+        <DashboardInsights insights={insights} />
 
         <section
           aria-label="Spending charts"
