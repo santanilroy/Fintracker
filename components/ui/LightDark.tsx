@@ -7,16 +7,17 @@ const LightDark = () => {
   const { theme, setTheme } = useTheme();
 
   return (
-    <>
-      <div className="flex items-center justify-center p-2 rounded-full bg-neutral-900 border border-neutral-700 text-white dark:text-black absolute top-6 right-26 cursor-pointer dark:bg-neutral-300 dark:border-accent-700">
-        <button
-          className="cursor-pointer"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-        >
-          {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-        </button>
-      </div>
-    </>
+    <button
+      type="button"
+      aria-label={
+        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      }
+      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="flex size-11 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+    >
+      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
   );
 };
 

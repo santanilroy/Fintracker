@@ -9,9 +9,9 @@ const Navbar = () => {
       initial={{ opacity: 0, y: -100 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="flex justify-between items-center py-2 px-10 sm:py-4 sm:px-20 h-25 bg-black/50 text-neutral-50 fixed w-full z-50 backdrop-blur-3xl"
+      className="fixed z-50 flex h-20 w-full items-center justify-between px-5 py-3 text-neutral-50 sm:h-24 sm:px-10 lg:px-20 bg-black/50 backdrop-blur-3xl"
     >
-      <div className="text-[20px] sm:text-3xl font-roboto tracking-normal">
+      <div className="text-xl sm:text-3xl font-roboto tracking-normal">
         Fintracker
         <span className="text-red-600 text-2xl sm:text-3xl font-bold">.</span>
       </div>
@@ -24,7 +24,7 @@ const Navbar = () => {
         </Link>
         <Link
           className="hover:text-neutral-200 duration-200 text-neutral-300 tracking-widest  text-[14px]"
-          href="#"
+          href="#how-it-works"
         >
           How it works
         </Link>
@@ -39,10 +39,10 @@ const Navbar = () => {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="border group border-neutral-700 relative overflow-hidden text-neutral-200 hover:text-neutral-900 py-2 px-4 font-roboto cursor-pointer"
+        className="group relative min-h-11 overflow-hidden border border-neutral-700 px-3 py-2 font-roboto text-neutral-200 hover:text-neutral-900 cursor-pointer sm:px-5"
       >
         <span className="bg-red-400 h-full w-full absolute top-80 left-0 group-hover:top-0 duration-300"></span>
-        <span className="text-[12] sm:text-[14px] tracking-widest relative z-10">
+        <span className="relative z-10 text-[10px] tracking-[0.12em] sm:text-[14px] sm:tracking-widest">
           <Link href={"/login"}>GET STARTED FREE</Link>
         </span>
       </motion.button>

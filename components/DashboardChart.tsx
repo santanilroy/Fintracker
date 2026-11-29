@@ -5,6 +5,7 @@ import {
   Cell,
   ResponsiveContainer,
   Tooltip,
+  Legend,
   BarChart,
   Bar,
   XAxis,
@@ -22,6 +23,16 @@ const COLORS = [
   "#ec4899",
 ];
 
+const formatCurrency = (
+  value: number | string | ReadonlyArray<number | string> | undefined,
+) => {
+  const amount = Array.isArray(value)
+    ? value.reduce((sum, item) => sum + Number(item), 0)
+    : Number(value ?? 0);
+
+  return `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+};
+
 export function CategoryBreakdown({
   data,
 }: {
@@ -36,35 +47,63 @@ export function CategoryBreakdown({
   }
 
   return (
-    <ResponsiveContainer width="100%" height={280}>
-      <PieChart>
-        <Pie
-          data={data}
-          dataKey="value"
-          nameKey="name"
-          cx="50%"
-          cy="50%"
-          innerRadius={60}
-          outerRadius={95}
-          paddingAngle={2}
-        >
-          {data.map((_, idx) => (
-            <Cell key={idx} fill={COLORS[idx % COLORS.length]} stroke="none" />
-          ))}
-        </Pie>
-        <Tooltip
-          formatter={(value) => [`₹${value}`, "Spent"]}
-          contentStyle={{
-            backgroundColor: "#171717",
-            border: "1px solid #404040",
-            borderRadius: 8,
-            fontFamily: "Roboto",
-            fontSize: 13,
-          }}
-          itemStyle={{ color: "#fafafa" }}
-        />
-      </PieChart>
-    </ResponsiveContainer>
+    <div className="mt-3">
+      <ResponsiveContainer width="100%" height={220}>
+        <PieChart>
+          <Pie
+            data={data}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy="50%"
+            innerRadius={58}
+            outerRadius={88}
+            paddingAngle={2}
+            isAnimationActive={false}
+          >
+            {data.map((entry, idx) => (
+              <Cell
+                key={entry.name}
+                fill={COLORS[idx % COLORS.length]}
+                stroke="none"
+              />
+            ))}
+          </Pie>
+          <Tooltip
+            formatter={(value) => [formatCurrency(value), "Spent"]}
+            contentStyle={{
+              backgroundColor: "var(--card)",
+              border: "1px solid var(--border)",
+              borderRadius: 10,
+              color: "var(--card-foreground)",
+              fontFamily: "Roboto",
+              fontSize: 13,
+            }}
+            itemStyle={{ color: "var(--card-foreground)" }}
+          />
+        </PieChart>
+      </ResponsiveContainer>
+      <ul className="grid grid-cols-1 gap-2 border-t border-neutral-100 pt-4 dark:border-neutral-800 sm:grid-cols-2">
+        {data.map((entry, idx) => (
+          <li
+            key={entry.name}
+            className="flex min-w-0 items-center gap-2 text-sm"
+          >
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0 rounded-full"
+              style={{ backgroundColor: COLORS[idx % COLORS.length] }}
+            />
+            <span className="min-w-0 flex-1 truncate text-neutral-600 dark:text-neutral-400">
+              {entry.name}
+            </span>
+            <span className="shrink-0 font-medium text-neutral-800 dark:text-neutral-200">
+              {formatCurrency(entry.value)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -76,47 +115,75 @@ export function SpendingTrend({
   return (
     <ResponsiveContainer width="100%" height={280}>
       <BarChart
-        style={{
-          aspectRatio: 1.618,
-        }}
-        responsive
         data={data}
-        margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+        margin={{ top: 20, right: 8, left: 0, bottom: 5 }}
       >
         <CartesianGrid
           strokeDasharray="3 3"
-          stroke="#262626"
+          stroke="var(--border)"
           vertical={false}
           strokeOpacity={0.5}
         />
         <XAxis
           dataKey="date"
-          stroke="#737373"
-          fontSize={11}
+          stroke="var(--muted-foreground)"
+          fontSize={10}
           fontFamily="Roboto"
           tickLine={false}
           axisLine={false}
+          interval={1}
         />
         <YAxis
-          stroke="#737373"
-          fontSize={11}
+          stroke="var(--muted-foreground)"
+          fontSize={10}
           fontFamily="Roboto"
           tickLine={false}
           axisLine={false}
+          width={42}
+          tickFormatter={(value: number) =>
+            new Intl.NumberFormat("en-IN", {
+              notation: "compact",
+              maximumFractionDigits: 1,
+            }).format(value)
+          }
         />
         <Tooltip
-          formatter={(value) => `₹${value}`}
+          formatter={(value) => formatCurrency(value)}
           contentStyle={{
-            backgroundColor: "#171717",
-            border: "1px solid #404040",
-            borderRadius: 8,
+            backgroundColor: "var(--card)",
+            border: "1px solid var(--border)",
+            borderRadius: 10,
+            color: "var(--card-foreground)",
             fontFamily: "Roboto",
             fontSize: 13,
           }}
-          itemStyle={{ color: "#fafafa" }}
+          labelStyle={{ color: "var(--muted-foreground)" }}
+          itemStyle={{ color: "var(--card-foreground)" }}
         />
-        <Bar dataKey="income" fill="#22c55e" radius={[4, 4, 0, 0]} />
-        <Bar dataKey="expense" fill="#dc2626" radius={[4, 4, 0, 0]} />
+        <Legend
+          verticalAlign="bottom"
+          height={28}
+          iconType="circle"
+          wrapperStyle={{
+            color: "var(--muted-foreground)",
+            fontSize: 12,
+            paddingTop: 8,
+          }}
+        />
+        <Bar
+          dataKey="income"
+          name="Income"
+          fill="#16a34a"
+          radius={[4, 4, 0, 0]}
+          isAnimationActive={false}
+        />
+        <Bar
+          dataKey="expense"
+          name="Expenses"
+          fill="#dc2626"
+          radius={[4, 4, 0, 0]}
+          isAnimationActive={false}
+        />
       </BarChart>
     </ResponsiveContainer>
   );
