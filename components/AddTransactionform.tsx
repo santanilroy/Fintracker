@@ -2,7 +2,6 @@
 
 import { addTransaction } from "@/app/actions/transaction";
 import { useRef, useState } from "react";
-import { motion } from "motion/react";
 import {
   IndianRupee,
   TrendingUp,
@@ -37,66 +36,78 @@ export default function AddTransactionForm() {
         formRef.current?.reset();
         setCategory("");
       }}
-      className="flex flex-col gap-6 bg-neutral-50 dark:bg-neutral-900 border dark:border-neutral-800 rounded-2xl p-6 w-80 md:w-full max-w-md"
+      className="flex w-full max-w-xl flex-col gap-6 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900 sm:p-7"
     >
-      {/* Income / Expense segmented toggle */}
-      <div className="relative flex bg-neutral-100 dark:bg-neutral-950 border dark:border-neutral-800 rounded-xl p-1">
-        <motion.div
-          className={`absolute top-1 bottom-1 w-[calc(50%-4px)] rounded-lg ${
-            type === "expense" ? "bg-red-600/15" : "bg-green-600/15"
-          }`}
-          animate={{ left: type === "expense" ? 4 : "50%" }}
-          transition={{ type: "spring", stiffness: 400, damping: 30 }}
-        />
+      <div
+        role="group"
+        aria-label="Transaction type"
+        className="grid grid-cols-2 gap-1 rounded-xl border border-neutral-200 bg-neutral-100 p-1 dark:border-neutral-800 dark:bg-neutral-950"
+      >
         <button
           type="button"
+          aria-pressed={type === "expense"}
           onClick={() => {
             setType("expense");
             setCategory("");
           }}
-          className={`relative z-10 flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-roboto font-medium tracking-wide transition-colors ${
-            type === "expense" ? "text-red-500" : "text-neutral-500"
+          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-roboto font-medium transition-colors ${
+            type === "expense"
+              ? "bg-white text-red-700 shadow-sm dark:bg-neutral-800 dark:text-red-300"
+              : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
           }`}
         >
-          <TrendingDown size={16} />
+          <TrendingDown size={17} aria-hidden="true" />
           Expense
         </button>
         <button
           type="button"
+          aria-pressed={type === "income"}
           onClick={() => {
             setType("income");
             setCategory("");
           }}
-          className={`relative z-10 flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-roboto font-medium tracking-wide transition-colors ${
-            type === "income" ? "text-green-500" : "text-neutral-500"
+          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-roboto font-medium transition-colors ${
+            type === "income"
+              ? "bg-white text-emerald-700 shadow-sm dark:bg-neutral-800 dark:text-emerald-300"
+              : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
           }`}
         >
-          <TrendingUp size={16} />
+          <TrendingUp size={17} aria-hidden="true" />
           Income
         </button>
       </div>
 
-      {/* Amount */}
       <div className="flex flex-col gap-2">
-        <label className="text-neutral-500 text-[12px] font-roboto tracking-wide uppercase">
+        <label
+          htmlFor="transaction-amount"
+          className="font-roboto text-sm font-medium text-neutral-700 dark:text-neutral-300"
+        >
           Amount
         </label>
-        <div className="flex items-center gap-2 bg-neutral-200 dark:bg-neutral-950 border dark:border-neutral-800 rounded-xl px-4 py-3 focus-within:border-neutral-600 transition-colors">
-          <IndianRupee size={20} className="text-neutral-500 shrink-0" />
+        <div className="flex min-h-14 items-center gap-3 rounded-xl border border-neutral-200 bg-white px-4 transition-colors focus-within:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:focus-within:border-neutral-600">
+          <IndianRupee
+            size={19}
+            className="shrink-0 text-neutral-500"
+            aria-hidden="true"
+          />
           <input
+            id="transaction-amount"
             name="amount"
             type="number"
             step="0.01"
+            inputMode="decimal"
             placeholder="0.00"
             required
-            className="w-full bg-transparent text-black dark:text-white text-2xl font-roboto font-semibold placeholder:text-neutral-700 focus:outline-none"
+            className="w-full min-w-0 bg-transparent font-roboto text-2xl font-semibold text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100 dark:placeholder:text-neutral-600"
           />
         </div>
       </div>
 
-      {/* Category — quick chips + custom input */}
       <div className="flex flex-col gap-2">
-        <label className="text-neutral-500 text-[12px] font-roboto tracking-wide uppercase">
+        <label
+          htmlFor="transaction-category"
+          className="font-roboto text-sm font-medium text-neutral-700 dark:text-neutral-300"
+        >
           Category
         </label>
         <div className="flex flex-wrap gap-2">
@@ -104,11 +115,12 @@ export default function AddTransactionForm() {
             <button
               key={cat}
               type="button"
+              aria-pressed={category === cat}
               onClick={() => setCategory(cat)}
-              className={`px-3 py-1.5 rounded-full text-[13px] font-roboto tracking-wide border transition-colors ${
+              className={`min-h-10 rounded-lg border px-3 text-sm font-roboto transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 ${
                 category === cat
-                  ? "bg-neutral-900 dark:bg-neutral-100 text-neutral-500 dark:text-neutral-900 border-neutral-700 dark:border-neutral-100"
-                  : "bg-neutral-200 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-400 dark:border-neutral-800 border-neutral-100 hover:border-neutral-700"
+                  ? "border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900"
+                  : "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-600"
               }`}
             >
               {cat}
@@ -116,43 +128,49 @@ export default function AddTransactionForm() {
           ))}
         </div>
         <input
+          id="transaction-category"
           type="text"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           placeholder="Or type a custom category"
           required
-          className="bg-neutral-200 dark:bg-neutral-950 border dark:border-neutral-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-neutral-600 transition-colors font-roboto"
+          className="min-h-12 w-full rounded-xl border border-neutral-200 bg-white px-4 font-roboto text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-600 dark:focus:border-neutral-600"
         />
       </div>
 
-      {/* Note */}
       <div className="flex flex-col gap-2">
-        <label className="text-neutral-500 text-[12px] font-roboto tracking-wide uppercase">
-          Note <span className="normal-case text-neutral-600">(optional)</span>
+        <label
+          htmlFor="transaction-note"
+          className="font-roboto text-sm font-medium text-neutral-700 dark:text-neutral-300"
+        >
+          Note <span className="font-normal text-neutral-500">(optional)</span>
         </label>
-        <div className="flex items-center gap-2 bg-neutral-200 dark:bg-neutral-950 border dark:border-neutral-800 rounded-xl px-4 py-2.5 focus-within:border-neutral-600 transition-colors">
-          <StickyNote size={15} className="text-neutral-600 shrink-0" />
+        <div className="flex min-h-12 items-center gap-3 rounded-xl border border-neutral-200 bg-white px-4 transition-colors focus-within:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:focus-within:border-neutral-600">
+          <StickyNote
+            size={16}
+            className="shrink-0 text-neutral-500"
+            aria-hidden="true"
+          />
           <input
+            id="transaction-note"
             name="note"
             type="text"
             placeholder="What was this for?"
-            className="w-full bg-transparent text-sm text-white placeholder:text-neutral-600 focus:outline-none font-roboto"
+            className="w-full min-w-0 bg-transparent font-roboto text-sm text-neutral-900 outline-none placeholder:text-neutral-400 dark:text-neutral-100 dark:placeholder:text-neutral-600"
           />
         </div>
       </div>
 
-      <motion.button
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.98 }}
+      <button
         type="submit"
-        className={`p-3 rounded-xl text-white font-roboto font-medium tracking-wide transition-colors ${
+        className={`min-h-12 rounded-xl px-4 font-roboto text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 ${
           type === "expense"
             ? "bg-red-600 hover:bg-red-500"
             : "bg-green-600 hover:bg-green-500"
         }`}
       >
         Add {type === "expense" ? "Expense" : "Income"}
-      </motion.button>
+      </button>
     </form>
   );
 }

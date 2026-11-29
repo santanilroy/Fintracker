@@ -13,41 +13,61 @@ export default async function ProfilePage() {
     email?: string | null;
     image?: string | null;
   };
+  const user = session.user as SessionUser;
+  const initials = user.name?.trim().charAt(0).toUpperCase() || "U";
 
   return (
-    <div className="p-8 min-h-screen bg-gray-100 dark:bg-neutral-950 md:ml-64 mt-15 md:mt-0">
-      <h1 className="text-2xl font-bold text-neutral-900 dark:text-neutral-100">
-        Profile
-      </h1>
-      <p className="text-neutral-500 dark:text-neutral-400 mb-6">
-        Your account details
-      </p>
-
-      <div className="bg-white dark:bg-neutral-900 rounded-xl p-6 shadow-sm max-w-md flex flex-col items-center gap-4">
-        {session.user.image && (
-          <Image
-            src={session.user.image}
-            alt={session.user.name || "Profile picture"}
-            width={80}
-            height={80}
-            className="rounded-full"
-          />
-        )}
-
-        <div className="text-center">
-          <p className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-            {session.user.name}
+    <main className="min-h-screen bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 md:ml-64">
+      <div className="mx-auto max-w-5xl px-4 pb-10 pt-20 sm:px-6 md:pt-8 lg:px-8">
+        <header className="mb-7">
+          <h1 className="font-roboto text-2xl font-semibold tracking-tight sm:text-3xl">
+            Your profile
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+            View the account details connected to your sign-in.
           </p>
-          <p className="text-neutral-500 text-sm">{session.user.email}</p>
-        </div>
+        </header>
 
-        <div className="w-full border-t border-neutral-200 pt-4 mt-2 text-sm text-neutral-600">
-          <p>
-            <span className="font-medium">User ID:</span>{" "}
-            {(session.user as SessionUser).id}
-          </p>
-        </div>
+        <section
+          aria-label="Profile details"
+          className="max-w-2xl overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900"
+        >
+          <div className="flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left">
+            <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-red-50 font-roboto text-2xl font-semibold text-red-600 dark:bg-red-950/40 dark:text-red-400">
+              {user.image ? (
+                <Image
+                  src={user.image}
+                  alt={user.name || "Profile photo"}
+                  width={80}
+                  height={80}
+                  className="size-full object-cover"
+                />
+              ) : (
+                initials
+              )}
+            </div>
+            <div className="min-w-0">
+              <h2 className="wrap-break font-roboto text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                {user.name || "Fintracker user"}
+              </h2>
+              <p className="mt-1 break-all text-sm text-neutral-500 dark:text-neutral-400">
+                {user.email || "No email address available"}
+              </p>
+            </div>
+          </div>
+
+          <dl className="border-t border-neutral-200 dark:border-neutral-800">
+            <div className="grid gap-1 px-6 py-4 sm:grid-cols-[10rem_1fr] sm:items-center sm:px-8">
+              <dt className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
+                Account ID
+              </dt>
+              <dd className="break-all font-mono text-xs leading-5 text-neutral-700 dark:text-neutral-300">
+                {user.id || "Not available"}
+              </dd>
+            </div>
+          </dl>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
