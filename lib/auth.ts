@@ -31,6 +31,8 @@ export const authOptions: NextAuthOptions = {
   ],
   session: {
     strategy: "database",
+    maxAge: 24 * 60 * 60,
+    updateAge: 24 * 60 * 60,
   },
   callbacks: {
     async session({ session, user }) {
