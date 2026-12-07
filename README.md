@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# Fintracker
+
+A modern personal finance dashboard built with Next.js
+and Tailwind CSS.
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+
+[Live Demo](https://fintracker-sooty.vercel.app) |
+[GitHub Repository](https://github.com/santanilroy/Fintracker)
+
+## Overview
+
+Fintracker is a personal finance dashboard designed
+to help users visualize financial information through
+an intuitive and responsive interface.
+
+The project demonstrates practical full-stack web
+development concepts, including user authentication,
+database integration, REST APIs, and data visualization.
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](./screenshots/dashboard.png)
+
+### Mobile View
+
+![Mobile View](./screenshots/mobile.png)
+
+## Features
+
+- User authentication
+- Interactive charts and data visualization
+- Database integration for persistent storage
+- REST API integration
+- Responsive user interface
+- Cloud deployment on Vercel
+
+## Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| Next.js | Application framework |
+| React.js | User interface |
+| Tailwind CSS | Styling |
+| JavaScript | Application logic |
+| REST APIs | Data communication |
+| Vercel | Deployment |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js
+- npm
+- Git
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   git clone https://github.com/santanilroy/Fintracker.git
+   ```
 
-## Learn More
+2. Navigate to the project directory:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   cd Fintracker
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Install dependencies:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm install
+   ```
 
-## Deploy on Vercel
+4. Configure the required environment variables
+   in a `.env.local` file.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. Start the development server:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm run dev
+   ```
+
+6. Open http://localhost:3000 in your browser.
+
+## Environment Variables
+
+Create a `.env.local` file in the root directory.
+
+Add the environment variables required by your
+database and authentication configuration.
+
+Refer to `.env.example` if available.
+
+Never commit sensitive credentials to GitHub.
+
+## Technical Highlights
+
+- Component-based user interface
+- Authentication and session management
+- Database connectivity
+- API integration
+- Responsive dashboard layout
+- Financial data visualization
+
+## Future Improvements
+
+- Advanced financial analytics
+- Budget management
+- Transaction search and filtering
+- Export financial reports
+- Automated testing
+
+## Author
+
+**Santanil Roy**
+
+Full Stack Developer
+
+- [GitHub](https://github.com/santanilroy)
+- [LinkedIn](https://linkedin.com/in/santanil-roy-90730b219)
