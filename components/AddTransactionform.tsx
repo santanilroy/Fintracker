@@ -1,12 +1,15 @@
 "use client";
 
 import { addTransaction } from "@/app/actions/transaction";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  CircleAlert,
+  CircleCheck,
   IndianRupee,
   TrendingUp,
   TrendingDown,
   StickyNote,
+  X,
 } from "lucide-react";
 
 const QUICK_CATEGORIES = {
@@ -25,6 +28,17 @@ export default function AddTransactionForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [type, setType] = useState<"expense" | "income">("expense");
   const [category, setCategory] = useState("");
+  const [notification, setNotification] = useState<{
+    kind: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!notification) return;
+
+    const timeout = window.setTimeout(() => setNotification(null), 4000);
+    return () => window.clearTimeout(timeout);
+  }, [notification]);
 
   return (
     <form
@@ -32,12 +46,49 @@ export default function AddTransactionForm() {
       action={async (formData) => {
         formData.set("type", type);
         formData.set("category", category);
-        await addTransaction(formData);
-        formRef.current?.reset();
-        setCategory("");
+        try {
+          await addTransaction(formData);
+          formRef.current?.reset();
+          setCategory("");
+          setNotification({
+            kind: "success",
+            message: `${type === "expense" ? "Expense" : "Income"} added successfully.`,
+          });
+        } catch {
+          setNotification({
+            kind: "error",
+            message: "Unable to save this transaction. Please try again.",
+          });
+        }
       }}
       className="flex w-full max-w-xl flex-col gap-6 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900 sm:p-7"
     >
+      {notification && (
+        <div
+          role={notification.kind === "error" ? "alert" : "status"}
+          className={`fixed right-4 top-4 z-50 flex w-[calc(100%-2rem)] max-w-sm items-start gap-3 rounded-xl border p-4 shadow-lg ${
+            notification.kind === "success"
+              ? "border-emerald-200 bg-white text-emerald-800 dark:border-emerald-900 dark:bg-neutral-900 dark:text-emerald-300"
+              : "border-red-200 bg-white text-red-800 dark:border-red-900 dark:bg-neutral-900 dark:text-red-300"
+          }`}
+        >
+          {notification.kind === "success" ? (
+            <CircleCheck size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+          ) : (
+            <CircleAlert size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+          )}
+          <p className="flex-1 text-sm font-medium">{notification.message}</p>
+          <button
+            type="button"
+            aria-label="Dismiss notification"
+            onClick={() => setNotification(null)}
+            className="rounded p-1 transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 dark:hover:bg-neutral-800"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       <div
         role="group"
         aria-label="Transaction type"
