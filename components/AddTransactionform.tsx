@@ -73,9 +73,17 @@ export default function AddTransactionForm() {
           }`}
         >
           {notification.kind === "success" ? (
-            <CircleCheck size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <CircleCheck
+              size={20}
+              className="mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
           ) : (
-            <CircleAlert size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <CircleAlert
+              size={20}
+              className="mt-0.5 shrink-0"
+              aria-hidden="true"
+            />
           )}
           <p className="flex-1 text-sm font-medium">{notification.message}</p>
           <button
@@ -214,7 +222,7 @@ export default function AddTransactionForm() {
 
       <button
         type="submit"
-        className={`min-h-12 rounded-xl px-4 font-roboto text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 ${
+        className={`min-h-12 rounded-xl px-4 font-roboto text-sm font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 active:scale-95 duration-300 ${
           type === "expense"
             ? "bg-red-600 hover:bg-red-500"
             : "bg-green-600 hover:bg-green-500"
